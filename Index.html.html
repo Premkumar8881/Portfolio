@@ -1,0 +1,397 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Premkumar V – Data Analyst & MIS Executive</title>
+<meta name="description" content="Portfolio of Premkumar V: Power BI, Excel, SQL, Python and Tableau dashboards and reporting automation.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,500;12..96,700;12..96,800&family=Instrument+Sans:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+:root{
+  --paper:#F5F7FB; --card:#FFFFFF; --ink:#0E2240; --muted:#53627C; --line:#D9E0EC;
+  --blue:#174A8B; --blue-soft:#E3ECF8; --amber:#F2A900; --teal:#13907F;
+  --display:"Bricolage Grotesque","Trebuchet MS",system-ui,sans-serif;
+  --body:"Instrument Sans",system-ui,-apple-system,"Segoe UI",sans-serif;
+}
+@media (prefers-color-scheme:dark){
+  :root{--paper:#0B1626;--card:#122238;--ink:#EAF0FA;--muted:#9FB0CA;--line:#243653;--blue:#6FA3EC;--blue-soft:#17304F}
+}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{margin:0;background:var(--paper);color:var(--ink);font:400 1.0625rem/1.65 var(--body)}
+a{color:inherit}
+:focus-visible{outline:3px solid var(--amber);outline-offset:3px;border-radius:4px}
+.wrap{max-width:1120px;margin:0 auto;padding:0 24px}
+h1,h2,h3{font-family:var(--display);line-height:1.1;margin:0;letter-spacing:-.02em}
+h2{font-size:clamp(1.9rem,4vw,2.6rem);font-weight:800;margin-bottom:12px}
+.lead{color:var(--muted);max-width:60ch;margin:0 0 40px}
+section{padding:88px 0;border-top:1px solid var(--line)}
+
+/* nav */
+header.nav{position:sticky;top:0;z-index:20;background:color-mix(in srgb,var(--paper) 88%,transparent);backdrop-filter:blur(10px);border-bottom:1px solid var(--line)}
+.nav .wrap{display:flex;align-items:center;justify-content:space-between;height:64px}
+.logo{display:grid;place-items:center;width:40px;height:40px;border:2px solid var(--blue);font:700 1.1rem var(--display);color:var(--blue);text-decoration:none}
+.nav ul{display:flex;gap:26px;list-style:none;margin:0;padding:0;font-weight:500;font-size:.95rem}
+.nav ul a{text-decoration:none;color:var(--muted)}
+.nav ul a:hover{color:var(--ink)}
+@media(max-width:700px){.nav ul li:not(:last-child){display:none}}
+
+/* hero */
+.hero{padding:72px 0 88px;border-top:0}
+.hero .wrap{display:grid;grid-template-columns:1.05fr 1fr;gap:56px;align-items:center}
+@media(max-width:900px){.hero .wrap{grid-template-columns:1fr}}
+.hello{color:var(--blue);font-weight:600;margin:0 0 14px}
+h1{font-size:clamp(3rem,8vw,5.6rem);font-weight:800}
+h1 span{display:block;color:var(--blue)}
+.role{font:700 1.35rem var(--display);margin:22px 0 10px}
+.hero p.sum{color:var(--muted);max-width:52ch;margin:0 0 30px}
+.btns{display:flex;flex-wrap:wrap;gap:12px}
+.btn{display:inline-block;padding:13px 22px;font-weight:600;text-decoration:none;border:2px solid var(--ink);border-radius:6px;transition:transform .15s}
+.btn.primary{background:var(--ink);color:var(--paper)}
+.btn:hover{transform:translateY(-2px)}
+.facts{display:flex;gap:34px;margin-top:40px;flex-wrap:wrap}
+.facts b{display:block;font:800 2rem var(--display);color:var(--blue)}
+.facts small{color:var(--muted)}
+
+/* dashboard (the memorable element) */
+.dash{background:var(--card);border:1px solid var(--line);border-radius:14px;box-shadow:0 24px 60px -30px rgba(14,34,64,.45);overflow:hidden}
+.dash-top{display:flex;justify-content:space-between;align-items:center;padding:14px 18px;background:var(--blue);color:#fff;font-weight:600;font-size:.9rem}
+.dash-top i{display:flex;gap:6px}.dash-top i b{width:10px;height:10px;border-radius:50%;background:rgba(255,255,255,.45)}
+.tabs{display:flex;gap:6px;padding:14px 18px 0;flex-wrap:wrap}
+.tabs button{font:600 .85rem var(--body);padding:7px 14px;border-radius:999px;border:1px solid var(--line);background:transparent;color:var(--muted);cursor:pointer}
+.tabs button[aria-pressed=true]{background:var(--blue);border-color:var(--blue);color:#fff}
+.kpis{display:grid;grid-template-columns:repeat(3,1fr);gap:10px;padding:16px 18px 0}
+.kpi{background:var(--blue-soft);border-radius:8px;padding:10px 12px}
+.kpi small{display:block;color:var(--muted);font-size:.75rem;line-height:1.3}
+.kpi b{font:800 1.4rem var(--display)}
+.chart{display:flex;align-items:flex-end;gap:10px;height:150px;padding:18px 18px 8px}
+.chart div{flex:1;background:var(--blue);border-radius:4px 4px 0 0;height:0;transition:height .7s cubic-bezier(.2,.8,.2,1);position:relative}
+.chart div:nth-child(even){background:var(--teal)}
+.chart div.hi{background:var(--amber)}
+.axis{display:flex;gap:10px;padding:0 18px 10px;color:var(--muted);font-size:.72rem}
+.axis span{flex:1;text-align:center}
+.note{padding:0 18px 14px;color:var(--muted);font-size:.75rem;margin:0}
+
+/* experience timeline (real sequence) */
+.tl{position:relative;margin:0;padding:0 0 0 28px;list-style:none;border-left:2px solid var(--line)}
+.tl li{position:relative;padding:0 0 44px}
+.tl li::before{content:"";position:absolute;left:-37px;top:8px;width:16px;height:16px;border-radius:50%;background:var(--paper);border:3px solid var(--blue)}
+.tl li:first-child::before{background:var(--amber);border-color:var(--amber)}
+.tl .when{color:var(--muted);font-size:.9rem;font-weight:500}
+.tl h3{font-size:1.4rem;margin:2px 0 2px}
+.tl .co{color:var(--blue);font-weight:600;margin-bottom:10px}
+.tl ul{margin:0;padding-left:20px;color:var(--muted)}
+.tl ul li{padding:0 0 6px;position:static}
+.tl ul li::before{display:none}
+details summary{cursor:pointer;color:var(--blue);font-weight:600;margin-top:6px}
+
+/* skills */
+.skills{display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:20px}
+.skill{padding:22px;border:1px solid var(--line);border-radius:10px;background:var(--card)}
+.skill h3{font-size:1.15rem;margin-bottom:14px}
+.meter{height:8px;background:var(--blue-soft);border-radius:99px;margin:6px 0 14px;overflow:hidden}
+.meter i{display:block;height:100%;background:var(--blue);border-radius:99px;width:0;transition:width 1s ease}
+.skill:nth-child(3n+2) .meter i{background:var(--teal)}
+.skill:nth-child(3n) .meter i{background:var(--amber)}
+.skill span{font-size:.92rem;font-weight:500}
+
+/* projects */
+.filters{display:flex;gap:8px;flex-wrap:wrap;margin-bottom:28px}
+.filters button{font:600 .9rem var(--body);padding:8px 16px;border-radius:6px;border:2px solid var(--line);background:var(--card);color:var(--ink);cursor:pointer}
+.filters button[aria-pressed=true]{border-color:var(--blue);background:var(--blue);color:#fff}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(310px,1fr));gap:24px}
+.proj{border:1px solid var(--line);border-radius:12px;background:var(--card);overflow:hidden;transition:transform .2s,box-shadow .2s}
+.proj:hover{transform:translateY(-4px);box-shadow:0 18px 40px -24px rgba(14,34,64,.5)}
+.shot{aspect-ratio:16/10;background:var(--blue-soft);border-bottom:1px solid var(--line)}
+.shot svg,.shot img{display:block;width:100%;height:100%;object-fit:cover}
+.pbody{padding:20px 22px 24px}
+.cat{display:inline-block;margin-bottom:8px;font-size:.8rem;font-weight:600;color:var(--muted)}
+.proj h3{font-size:1.2rem;margin-bottom:6px}
+.proj p{margin:0 0 12px;color:var(--muted);font-size:.97rem}
+.tag{font-size:.82rem;font-weight:600;color:var(--blue)}
+.proj[hidden]{display:none}
+
+/* about / edu */
+.two{display:grid;grid-template-columns:1fr 1fr;gap:48px}
+@media(max-width:800px){.two{grid-template-columns:1fr}}
+.two p{color:var(--muted);margin:0 0 16px}
+.item{padding:16px 0;border-bottom:1px solid var(--line)}
+.item b{display:block;font-family:var(--display);font-size:1.1rem}
+.item span{color:var(--muted);font-size:.95rem}
+
+/* contact */
+.contact{background:var(--blue);color:#fff;border-top:0}
+.contact h2{font-size:clamp(2.2rem,6vw,4rem)}
+.contact .lead{color:rgba(255,255,255,.82)}
+.contact .btn{border-color:#fff;color:#fff}
+.contact .btn.primary{background:#fff;color:#0E2240}
+footer{padding:24px 0;color:var(--muted);font-size:.9rem;text-align:center}
+
+@media(prefers-reduced-motion:reduce){*{transition:none!important;scroll-behavior:auto!important}}
+</style>
+</head>
+<body>
+
+<header class="nav">
+  <div class="wrap">
+    <a class="logo" href="#top" aria-label="Premkumar V, home">PV</a>
+    <nav aria-label="Main"><ul>
+      <li><a href="#experience">Experience</a></li>
+      <li><a href="#skills">Skills</a></li>
+      <li><a href="#projects">Projects</a></li>
+      <li><a href="#about">About</a></li>
+      <li><a href="#contact">Contact</a></li>
+    </ul></nav>
+  </div>
+</header>
+
+<main id="top">
+<section class="hero">
+  <div class="wrap">
+    <div>
+      <p class="hello">Hi, I'm</p>
+      <h1>Premkumar <span>V</span></h1>
+      <p class="role">Data Analyst & MIS Executive</p>
+      <p class="sum">I turn messy spreadsheets and operational data into dashboards and automated reports that teams can act on. 3.8 years across biomining, BPO and consulting.</p>
+      <div class="btns">
+        <a class="btn primary" href="#projects">See my projects</a>
+        <a class="btn" href="#contact">Get in touch</a>
+      </div>
+      <div class="facts">
+        <div><b>3.8</b><small>years of experience</small></div>
+        <div><b>4</b><small>companies</small></div>
+        <div><b>8</b><small>dashboard projects</small></div>
+      </div>
+    </div>
+
+    <div class="dash" aria-label="Interactive sample dashboard">
+      <div class="dash-top"><span id="dTitle">Biomining operations</span><i><b></b><b></b><b></b></i></div>
+      <div class="tabs" role="group" aria-label="Choose a dashboard view">
+        <button aria-pressed="true" data-k="bio">Biomining</button>
+        <button aria-pressed="false" data-k="bpo">BPO</button>
+        <button aria-pressed="false" data-k="fte">Reporting</button>
+      </div>
+      <div class="kpis" id="kpis"></div>
+      <div class="chart" id="chart" role="img" aria-label="Sample bar chart"></div>
+      <div class="axis" id="axis"></div>
+      <p class="note">Illustrative sample data. Click a tab to switch views.</p>
+    </div>
+  </div>
+</section>
+
+<section id="experience">
+  <div class="wrap">
+    <h2>Experience</h2>
+    <p class="lead">From Excel-based reporting at Wipro to Power BI inside an ERP and Python automation today.</p>
+    <ol class="tl">
+      <li>
+        <span class="when">Jul 2025 – Present</span>
+        <h3>MIS Executive / Data Analyst</h3>
+        <div class="co">Solid State Practice, Coimbatore</div>
+        <ul>
+          <li>Automated recurring reporting tasks with Python, cutting manual effort.</li>
+          <li>Prepared daily, weekly and monthly reports for business operations and financial analysis.</li>
+          <li>Supported reporting and financial data review for 5 key clients with weekly performance summaries.</li>
+          <li>Sent daily raw data reports with team-based allocations to support operational workflows.</li>
+          <li>Delivered monthly FTE reports to management for workforce planning.</li>
+          <li>Kept data accurate, consistent and on time across every reporting cycle.</li>
+        </ul>
+      </li>
+      <li>
+        <span class="when">Feb 2025 – Jul 2025</span>
+        <h3>MIS Executive & Data Analyst</h3>
+        <div class="co">Zigma Global Environ Solution Pvt. Ltd.</div>
+        <ul>
+          <li>Integrated Power BI dashboards into the internal ERP for real-time reporting and analysis.</li>
+          <li>Built interactive dashboards tracking tonnage processed, fuel consumption and maintenance costs across biomining projects.</li>
+          <li>Monitored operational KPIs so project teams could optimize resources.</li>
+          <li>Used Excel, SQL and Python to clean, analyze and automate data workflows.</li>
+          <li>Designed and maintained Gantt charts to track timelines and milestones.</li>
+        </ul>
+      </li>
+      <li>
+        <span class="when">Aug 2024 – Feb 2025</span>
+        <h3>MIS Executive / Data Analyst</h3>
+        <div class="co">Adam and Eve Inc</div>
+        <ul>
+          <li>Merged raw data from 5–6 Excel dump sheets into a single file with the required headers.</li>
+          <li>Cleaned and organized data with Excel formulas, and prepared sheets for Power BI.</li>
+          <li>Built Power BI dashboards with KPIs for call summaries and agent performance.</li>
+          <li>Reviewed working, break and login hours for 2 teams to evaluate productivity trends.</li>
+          <li>Wrote weekly reports naming the most productive team and where to improve, with recommended actions.</li>
+        </ul>
+      </li>
+      <li>
+        <span class="when">May 2022 – Nov 2023</span>
+        <h3>MIS Executive</h3>
+        <div class="co">Wipro Limited</div>
+        <ul>
+          <li>Collected, cleaned and reviewed large datasets in Excel to support decisions and process improvements.</li>
+          <li>Tracked tasks in Jira and built Excel charts to present data clearly.</li>
+          <li>Made PowerPoint decks sharing findings and recommendations with stakeholders.</li>
+          <li>Produced Excel and SQL-based dashboards aligned to business requirements.</li>
+        </ul>
+      </li>
+    </ol>
+  </div>
+</section>
+
+<section id="skills">
+  <div class="wrap">
+    <h2>Skills</h2>
+    <p class="lead">The tools I use every week to move data from raw dumps to decisions.</p>
+    <div class="skills" id="skillGrid">
+      <div class="skill"><h3>Power BI</h3><div class="meter"><i data-w="90"></i></div><span>Dashboards, ERP integration, KPI design</span></div>
+      <div class="skill"><h3>Advanced Excel</h3><div class="meter"><i data-w="95"></i></div><span>Formulas, cleaning, charts, data consolidation</span></div>
+      <div class="skill"><h3>SQL</h3><div class="meter"><i data-w="80"></i></div><span>Queries and SQL-based dashboards</span></div>
+      <div class="skill"><h3>Python</h3><div class="meter"><i data-w="70"></i></div><span>Report automation and data cleaning</span></div>
+      <div class="skill"><h3>Tableau</h3><div class="meter"><i data-w="70"></i></div><span>Visual analytics and storytelling</span></div>
+      <div class="skill"><h3>Canva & Reporting</h3><div class="meter"><i data-w="75"></i></div><span>Graphic design, PowerPoint, Jira, Gantt charts</span></div>
+    </div>
+  </div>
+</section>
+
+<section id="projects">
+  <div class="wrap">
+    <h2>Projects</h2>
+    <p class="lead">Dashboards and analysis systems from client work, internships and courses. Preview images are illustrative.</p>
+    <div class="filters" id="filters" role="group" aria-label="Filter projects">
+      <button aria-pressed="true" data-f="All">All</button>
+      <button aria-pressed="false" data-f="Biomining">Biomining</button>
+      <button aria-pressed="false" data-f="BPO">BPO</button>
+      <button aria-pressed="false" data-f="Consulting">Consulting & Sales</button>
+      <button aria-pressed="false" data-f="Learning">Course projects</button>
+    </div>
+    <div class="grid" id="projGrid"></div>
+  </div>
+</section>
+
+<section id="about">
+  <div class="wrap two">
+    <div>
+      <h2>About me</h2>
+      <p>I'm a data analyst and MIS executive based in Erode, Tamil Nadu. I started with a mechanical engineering degree and found that I enjoy the part of any project where numbers start to explain what is happening on the ground.</p>
+      <p>I work well with cross-functional teams, translate business requirements into dashboards, and automate the reports that eat up people's time. My goal is simple: use data to make teams faster and more effective.</p>
+    </div>
+    <div>
+      <h2>Education & certifications</h2>
+      <div class="item"><b>B.E. Mechanical Engineering</b><span>Vellar College of Engineering and Technology, Tamil Nadu · GPA 8.5</span></div>
+      <div class="item"><b>Data Analytics Course</b><span>ExcelR, Bangalore</span></div>
+      <div class="item"><b>TechTip 24</b><span>Analyzing and Visualizing Data Using Power BI</span></div>
+    </div>
+  </div>
+</section>
+
+<section class="contact" id="contact">
+  <div class="wrap">
+    <h2>Let's work with your data.</h2>
+    <p class="lead">Open to data analyst and MIS roles. Email is the fastest way to reach me.</p>
+    <div class="btns">
+      <a class="btn primary" href="mailto:vijayprem0056@gmail.com">vijayprem0056@gmail.com</a>
+      <a class="btn" href="tel:+919790032882">+91 97900 32882</a>
+      <a class="btn" href="https://linkedin.com/in/premkumar-v-0aa73b173" target="_blank" rel="noopener">LinkedIn</a>
+    </div>
+  </div>
+</section>
+</main>
+
+<footer>© <span id="yr"></span> Premkumar V · Erode, Tamil Nadu</footer>
+
+<script>
+(function(){
+  var C={},cols=[];
+  function readC(){var st=getComputedStyle(document.documentElement);function g(n){return st.getPropertyValue(n).trim()}
+    C={blue:g("--blue"),teal:g("--teal"),amber:g("--amber"),soft:g("--blue-soft"),card:g("--card"),line:g("--line"),mut:g("--muted")};cols=[C.blue,C.teal,C.amber];}
+  function frame(inner,title){return '<svg viewBox="0 0 320 200" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="'+title+' preview"><rect width="320" height="200" fill="'+C.card+'"/><rect width="320" height="26" fill="'+C.blue+'"/><circle cx="14" cy="13" r="4" fill="#fff" opacity=".5"/><circle cx="28" cy="13" r="4" fill="#fff" opacity=".5"/><circle cx="42" cy="13" r="4" fill="#fff" opacity=".5"/><text x="60" y="17" font-size="10" fill="#fff" font-family="sans-serif">'+title+'</text>'+inner+'</svg>'}
+  function kpi(x,c,l){return '<rect x="'+x+'" y="36" width="94" height="34" rx="6" fill="'+C.soft+'"/><rect x="'+(x+8)+'" y="44" width="38" height="5" rx="2" fill="'+C.mut+'" opacity=".5"/><rect x="'+(x+8)+'" y="54" width="'+l+'" height="9" rx="3" fill="'+c+'"/>'}
+  function kpis(a,b,c,d,e,f){return kpi(12,a,d)+kpi(113,b,e)+kpi(214,c,f)}
+  function grid(y0,h,x0,w){var s="";for(var i=0;i<4;i++)s+='<line x1="'+x0+'" x2="'+(x0+w)+'" y1="'+(y0+i*h/3)+'" y2="'+(y0+i*h/3)+'" stroke="'+C.line+'" stroke-dasharray="3 4"/>';return s}
+  function bars(v,y0,h,x0,w){var s="",bw=w/v.length;v.forEach(function(n,i){var bh=n*h/100;s+='<rect x="'+(x0+i*bw+3)+'" y="'+(y0+h-bh)+'" width="'+(bw-6)+'" height="'+bh+'" rx="3" fill="'+cols[i%3]+'"/>'});return s}
+  function line(v,y0,h,x0,w,c,area){var p=v.map(function(n,i){return [x0+i*w/(v.length-1),y0+h-n*h/100]});var d="M"+p.map(function(a){return a[0]+","+a[1]}).join(" L");
+    return (area?'<path d="'+d+' L'+(x0+w)+","+(y0+h)+' L'+x0+","+(y0+h)+'Z" fill="'+c+'" opacity=".18"/>':"")+'<path d="'+d+'" fill="none" stroke="'+c+'" stroke-width="3" stroke-linejoin="round"/>'+p.map(function(a){return '<circle cx="'+a[0]+'" cy="'+a[1]+'" r="3.5" fill="'+C.card+'" stroke="'+c+'" stroke-width="2"/>'}).join("")}
+  function donut(v,cx,cy,r){var t=v.reduce(function(a,b){return a+b},0),a0=-Math.PI/2,s="";v.forEach(function(n,i){var a1=a0+n/t*2*Math.PI;
+    s+='<path d="M'+(cx+r*Math.cos(a0))+","+(cy+r*Math.sin(a0))+" A"+r+","+r+" 0 "+(n/t>.5?1:0)+" 1 "+(cx+r*Math.cos(a1))+","+(cy+r*Math.sin(a1))+'" fill="none" stroke="'+cols[i%3]+'" stroke-width="18"/>';a0=a1});return s}
+  function legend(x,y,rows){return rows.map(function(w,i){return '<rect x="'+x+'" y="'+(y+i*16)+'" width="8" height="8" rx="2" fill="'+cols[i%3]+'"/><rect x="'+(x+14)+'" y="'+(y+i*16+1)+'" width="'+w+'" height="6" rx="2" fill="'+C.mut+'" opacity=".45"/>'}).join("")}
+  var art={
+    fuel:function(){return frame(kpis(C.blue,C.amber,C.teal,50,40,56)+grid(88,96,16,288)+bars([70,52,84,40,66,48,78],88,96,16,288),"Fuel & cost")},
+    ops:function(){return frame(kpis(C.teal,C.blue,C.amber,46,58,42)+grid(88,96,16,190)+line([30,48,40,66,58,84],88,96,22,180,C.blue,1)+donut([40,30,20],262,136,32),"Operations")},
+    bpo:function(){return frame(kpis(C.amber,C.blue,C.teal,44,54,36)+grid(88,96,16,200)+bars([90,62,48,76,56,70],88,96,16,200)+legend(236,100,[44,52,38]),"Agent performance")},
+    air:function(){return frame(kpis(C.blue,C.teal,C.amber,60,48,40)+grid(88,96,16,288)+line([40,52,36,70,62,80,58],88,96,22,276,C.amber,0)+line([20,34,28,44,40,52,46],88,96,22,276,C.blue,1),"Goods transport")},
+    paint:function(){return frame(kpis(C.amber,C.blue,C.teal,52,44,36)+donut([34,26,22],90,138,36)+bars([60,80,45,70],96,84,150,160),"Paint sales")},
+    real:function(){return frame(kpis(C.teal,C.amber,C.blue,50,38,56)+grid(88,96,16,288)+line([30,44,38,58,70,64,86],88,96,22,276,C.teal,1),"Agent sales")},
+    cycle:function(){return frame(kpis(C.blue,C.amber,C.teal,44,52,40)+grid(88,96,16,288)+bars([50,66,58,82,74,90,68,78],88,96,16,288),"Adventure cycle")},
+    hotel:function(){return frame(kpis(C.amber,C.teal,C.blue,48,40,54)+donut([45,25,30],78,138,36)+line([30,50,42,64,56,76],96,84,150,150,C.blue,1),"Hospitality")}
+  };
+  /* To use a real screenshot, add img:"file.png" to a project below. */
+  var P=[
+    {a:"fuel",c:"Biomining",t:"Earthmoving Cost & Fuel Efficiency Dashboard",d:"Tracks fuel use and costs for earthmoving equipment so teams can spot inefficient machines.",tag:"Zigma Global Environ · Power BI"},
+    {a:"ops",c:"Biomining",t:"Operational Performance & Cost Analysis System",d:"Brings tonnage, fuel and maintenance costs into one view across biomining projects, connected to the ERP.",tag:"Zigma Global Environ · Power BI, SQL"},
+    {a:"bpo",c:"BPO",t:"BPO Leads & Agent Performance",d:"Call summaries, lead outcomes and agent productivity in a single KPI dashboard.",tag:"Adam & Eve Inc · Excel, Power BI"},
+    {a:"air",c:"Consulting",t:"Qatar Airways Goods Transportation",d:"Reporting and visualization of goods transportation data for an airline client.",tag:"Wipro · Excel, SQL"},
+    {a:"paint",c:"Consulting",t:"Paint Sales Analysis",d:"Sales performance breakdown to show what sells and where.",tag:"Vingro · Power BI"},
+    {a:"real",c:"Consulting",t:"Real Estate Sales & Agent Performance",d:"Compares agent results and sales trends in a real estate dataset.",tag:"Vingro · Power BI"},
+    {a:"cycle",c:"Learning",t:"Adventure Cycle",d:"End-to-end sales analysis built during the data analytics course.",tag:"Course project · Power BI"},
+    {a:"hotel",c:"Learning",t:"Hospitality Management",d:"Dashboard exploring hospitality operations data.",tag:"Course project · Power BI"}
+  ];
+  var catName={Biomining:"Biomining",BPO:"BPO",Consulting:"Consulting & sales",Learning:"Course project"};
+  function renderProjects(){
+    readC();
+    document.getElementById("projGrid").innerHTML=P.map(function(p){
+      var img=p.img?'<img src="'+p.img+'" alt="'+p.t+' screenshot" loading="lazy">':art[p.a]();
+      return '<article class="proj" data-c="'+p.c+'"><div class="shot">'+img+'</div><div class="pbody"><span class="cat">'+catName[p.c]+'</span><h3>'+p.t+'</h3><p>'+p.d+'</p><span class="tag">'+p.tag+'</span></div></article>'}).join("");
+    var on=document.querySelector("#filters button[aria-pressed=true]");
+    if(on&&on.dataset.f!=="All")document.querySelectorAll(".proj").forEach(function(p){p.hidden=p.dataset.c!==on.dataset.f});
+  }
+  renderProjects();
+  if(window.matchMedia)matchMedia("(prefers-color-scheme:dark)").addEventListener("change",renderProjects);
+
+  var views={
+    bio:{t:"Biomining operations",k:[["Tonnage processed","1.2k t"],["Fuel use","−8%"],["Maintenance","₹ 3.4L"]],
+         b:[40,55,48,70,62,85,74],a:["Mon","Tue","Wed","Thu","Fri","Sat","Sun"],hi:5},
+    bpo:{t:"BPO agent performance",k:[["Calls handled","8.4k"],["Login hrs","92%"],["Top team","Team A"]],
+         b:[60,72,50,88,66,78,58],a:["A1","A2","A3","A4","B1","B2","B3"],hi:3},
+    fte:{t:"Monthly FTE report",k:[["Clients","5"],["Reports","Daily"],["On time","100%"]],
+         b:[50,58,64,60,72,80,88],a:["Jan","Feb","Mar","Apr","May","Jun","Jul"],hi:6}
+  };
+  var kp=document.getElementById("kpis"),ch=document.getElementById("chart"),ax=document.getElementById("axis"),tt=document.getElementById("dTitle");
+  function show(key){
+    var v=views[key];tt.textContent=v.t;
+    kp.innerHTML=v.k.map(function(x){return '<div class="kpi"><small>'+x[0]+'</small><b>'+x[1]+'</b></div>'}).join("");
+    ax.innerHTML=v.a.map(function(x){return "<span>"+x+"</span>"}).join("");
+    ch.innerHTML=v.b.map(function(_,i){return '<div class="'+(i===v.hi?"hi":"")+'"></div>'}).join("");
+    requestAnimationFrame(function(){requestAnimationFrame(function(){
+      [].forEach.call(ch.children,function(d,i){d.style.height=v.b[i]+"%"});
+    })});
+  }
+  document.querySelectorAll(".tabs button").forEach(function(b){
+    b.addEventListener("click",function(){
+      document.querySelectorAll(".tabs button").forEach(function(o){o.setAttribute("aria-pressed",o===b)});
+      show(b.dataset.k);
+    });
+  });
+  show("bio");
+
+  // project filter
+  document.querySelectorAll("#filters button").forEach(function(b){
+    b.addEventListener("click",function(){
+      document.querySelectorAll("#filters button").forEach(function(o){o.setAttribute("aria-pressed",o===b)});
+      document.querySelectorAll(".proj").forEach(function(p){
+        p.hidden=!(b.dataset.f==="All"||p.dataset.c===b.dataset.f);
+      });
+    });
+  });
+
+  // skill meters fill when visible
+  var grid=document.getElementById("skillGrid");
+  function fill(){grid.querySelectorAll("i").forEach(function(i){i.style.width=i.dataset.w+"%"})}
+  if("IntersectionObserver" in window){
+    new IntersectionObserver(function(e,o){if(e[0].isIntersecting){fill();o.disconnect()}},{threshold:.25}).observe(grid);
+  }else fill();
+
+  document.getElementById("yr").textContent=new Date().getFullYear();
+})();
+</script>
+</body>
+</html>
